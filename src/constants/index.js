@@ -194,6 +194,41 @@ export const experiences = [
     }
 ];
 
+export const hackathons = [
+    {
+        title: "2nd Place, 404: Limits Not Found",
+        organizer: "BMSCE",
+        date: "27-28 March 2026",
+        link: "https://www.linkedin.com/posts/gokul-k-1b5123291_hackathon-firstwin-buildtheimpossible-ugcPost-7447985261537329152-Btd-/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEas01kBeqbrrYEyuNyjau-wJH3VBEYiFPg",
+        points: [
+            'Built Smart CCTV in 24 hours, themed "Build the Impossible".',
+        ],
+    },
+    
+    {
+        title: "2nd Place, Capture the Flag",
+        organizer: "JSS Navotthana",
+        date: "10-11 April 2026",
+        link: "https://www.linkedin.com/posts/gokul-k-1b5123291_hackathon-ctf-teamwork-activity-7453678263153008640-1y3I?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEas01kBeqbrrYEyuNyjau-wJH3VBEYiFPg",
+        points: [
+            "24-hour national-level offline hackathon.",
+        ],
+    },
+];
+
+export const education = [
+    {
+        institution: "AMC Engineering College, Bengaluru, Karnataka",
+        degree: "B.E. in Computer Science and Engineering",
+        date: "2023 – 2027",
+    },
+    {
+        institution: "Krupanidhi PU College, Bengaluru, Karnataka",
+        degree: "PCMB in Science",
+        date: "2021 - 2023",
+    },
+];
+
 export const socialLinks = [
     {
         name: 'Contact',

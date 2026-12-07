@@ -1,8 +1,75 @@
-import { skills, experiences } from "../constants";
-import { Timeline, Text } from "@mantine/core";
+import { skills, experiences, hackathons, education } from "../constants";
 import CTA from "../components/CTA";
 
+const TimelineSection = ({ title, intro, items }) => (
+  <div className="py-12">
+    <h3 className="subhead-text">{title}</h3>
+
+    {intro && (
+      <p className="mt-4 text-slate-500 leading-relaxed">{intro}</p>
+    )}
+
+    <div className="mt-8 flex flex-col gap-8">
+      {items.map((item) => (
+        <div key={`${item.heading}-${item.date}`} className="flex flex-col">
+          <h4 className="text-xl font-semibold text-black">{item.heading}</h4>
+          <p className="mt-1 text-sm font-medium text-slate-500">
+            {item.subtitle}
+          </p>
+          <p className="mt-1 text-xs text-slate-500">{item.date}</p>
+
+          {item.points?.length > 0 && (
+            <ul className="list-disc ml-5 mt-3 space-y-1.5">
+              {item.points.map((point, i) => (
+                <li
+                  key={i}
+                  className="text-sm text-slate-600 leading-relaxed"
+                >
+                  {point}
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {item.link && (
+            <a
+              href={item.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 text-sm text-blue-600 font-semibold inline-block w-fit hover:underline"
+            >
+              View Certificate →
+            </a>
+          )}
+        </div>
+      ))}
+    </div>
+  </div>
+);
+
 const About = () => {
+  const hackathonItems = hackathons.map((item) => ({
+    heading: item.title,
+    subtitle: item.organizer,
+    date: item.date,
+    points: item.points,
+    link: item.link,
+  }));
+
+  const experienceItems = experiences.map((item) => ({
+    heading: item.title.trim(),
+    subtitle: item.company_name,
+    date: item.date,
+    points: item.points,
+    link: item.link,
+  }));
+
+  const educationItems = education.map((item) => ({
+    heading: item.institution,
+    subtitle: item.degree,
+    date: item.date,
+  }));
+
   return (
     <section className="max-container h-full">
       <h1 className="head-text">
@@ -50,61 +117,19 @@ const About = () => {
       </div>
 
       <hr className="border-slate-200" />
-      <div className="py-16">
-        <h3 className="subhead-text">Work Experience</h3>
+      <TimelineSection title="Hackathons" items={hackathonItems} />
 
-        <div className="mt-5 flex flex-col gap-3 text-slate-500">
-          <p>
-            I have collaborated with diverse teams to deliver well-structured software while continuously strengthening my technical and problem-solving skills. Below is a concise summary of my key contributions.          </p>
-        </div>
-
-        <div className="mt-3 w-full">
-          <Timeline active={experiences.length} bulletSize={30} lineWidth={2}>
-            <hr className="border-slate-200" />
-            <br></br>
-            {experiences.map((exp) => (
-              <Timeline.Item
-                key={exp.company_name}
-                title={
-                  <span className="text-xl font-semibold text-black">
-                    {exp.title}
-                  </span>
-                }
-              >
-                <Text size="sm" c="dimmed">
-                  {exp.company_name}
-                </Text>
-                <Text size="xs" mt={4}>
-                  {exp.date}
-                </Text>
-
-                <ul className="list-disc ml-5 mt-3 space-y-1">
-                  {exp.points.map((point, i) => (
-                    <li key={i} className="text-slate-600 text-sm">
-                      {point}
-                    </li>
-                  ))}
-
-                  <br></br>
-                  {exp.link && (
-                    <a
-                      href={exp.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-blue-600 font-semibold mt-2 inline-block hover:underline"
-                    >
-                      View Certificate →
-                    </a>
-
-                  )}
-                </ul>
-              </Timeline.Item>
-            ))}
-          </Timeline>
-        </div>
-      </div>
       <hr className="border-slate-200" />
+      <TimelineSection
+        title="Work Experience"
+        intro="I have collaborated with diverse teams to deliver well-structured software while continuously strengthening my technical and problem-solving skills. Below is a concise summary of my key contributions."
+        items={experienceItems}
+      />
 
+      <hr className="border-slate-200" />
+      <TimelineSection title="Education" items={educationItems} />
+
+      <hr className="border-slate-200" />
 
       <CTA />
     </section>
