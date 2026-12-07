@@ -61,7 +61,7 @@ export const skills = [
     {
         imageUrl: java,
         name: "Java",
-        type: "Frontend",
+        type: "Programming",
     },
     {
         imageUrl: javascript,
@@ -80,7 +80,7 @@ export const skills = [
     },
     {
         imageUrl: tailwindcss,
-        name: "TailWind CSS",
+        name: "Tailwind CSS",
         type: "Frontend",
     },
     {
@@ -188,7 +188,7 @@ export const experiences = [
         link: 'https://drive.google.com/file/d/14IMSyJePEE36ZaF4iVnK6wjetruFLJCv/view?usp=sharing',
         points: [
             "Built production-ready features as part of a 5-week hands-on training sprint covering core software development concepts.",
-            "Developed full-stack web applications using React/TypeScript (frontend), Flask/Python(backend), SQLite (database), and Docker (containerization).",
+            "Developed full-stack web applications using React/TypeScript (frontend), Flask/Python (backend), SQLite (database), and Docker (containerization).",
             "Collaborated with mentors and team members to complete assigned mini-projects and meet weekly performance goals.",
         ],
     }

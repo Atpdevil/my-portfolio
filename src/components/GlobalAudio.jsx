@@ -30,15 +30,18 @@ const GlobalAudio = () => {
 
   return (
     <>
-      <audio ref={audioRef} src={sakura} preload="auto" />
+      <audio ref={audioRef} src={sakura} preload="none" />
 
       <button
+        type="button"
         onClick={toggleAudio}
-        className="fixed top-6 right-6 z-[9999]
-                   w-12 h-12 rounded-full
+        aria-label={playing ? "Mute background music" : "Play background music"}
+        title={playing ? "Mute background music" : "Play background music"}
+        className="fixed top-4 sm:top-6 right-4 sm:right-6 z-[9999]
+                   w-10 h-10 sm:w-11 sm:h-11 rounded-full
                    flex items-center justify-center
-                   backdrop-blur-md bg-white/10
-                   hover:bg-white/20 transition"
+                   backdrop-blur-md bg-white/85 border border-slate-200/80
+                   shadow-md hover:bg-white transition"
       >
         <img
           src={playing ? soundOn : soundOff}

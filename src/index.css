@@ -59,8 +59,8 @@ body:has(.card[data-color="green"]:hover) {
   }
 
   .header {
-    @apply flex justify-between items-center sm:px-16 px-8 py-4 
-           max-w-5xl mx-auto absolute top-0 bg-transparent z-10 right-0 left-0;
+    @apply flex justify-between items-center py-4 
+           max-w-5xl mx-auto absolute top-0 bg-transparent z-30 right-0 left-0;
   }
 
   .footer {
@@ -69,17 +69,6 @@ body:has(.card[data-color="green"]:hover) {
 
   .footer-container {
     @apply flex flex-wrap gap-7 items-center justify-between;
-  }
-
-  .info-box {
-    @apply mx-5 relative flex text-white flex-col gap-3 
-           max-w-2xl neo-brutalism-blue pt-4 pb-12 px-8;
-  }
-
-  .neo-btn {
-    @apply py-3 px-6 rounded-lg text-blue-500 text-center 
-           font-semibold sm:w-1/2 w-[90%] -bottom-5 absolute mx-auto 
-           right-0 left-0 flex justify-center items-center gap-3;
   }
 
   .cta {
@@ -180,57 +169,64 @@ body:has(.card[data-color="green"]:hover) {
   transform: translateZ(80px) translateY(-5px) rotateX(15deg) rotateY(15deg);
 }
 
-/* Neo Brutalism */
-.neo-brutalism-blue {
-  background: #2b77e7;
+.annotation-wrapper {
   position: relative;
-  border-radius: 10px;
-  border: #2b77e7;
-  box-shadow: 
-    0.6vmin 0.6vmin #336cc1,
-    1vmin 1vmin #0092db,
-    1vmin 1vmin #0092db,
-    0.65vmin 1vmin #0092db,
-    1vmin 0.65vmin #0092db;
-}
-
-.neo-brutalism-white {
-  background: #fff;
-  border: #fff;
-  box-shadow: 
-    0.6vmin 0.6vmin #fff,
-    1vmin 1vmin #d2e4ff,
-    1vmin 1vmin #d2e4ff,
-    0.65vmin 1vmin #d2e4ff,
-    1vmin 0.65vmin #d2e4ff;
-}
-
-.annotation-panel {
-  position: fixed;
-  bottom: 2rem;
-  left: 50%;
-  transform: translateX(-50%);
-  background: rgba(0,0,0,0.8);
-  color: white;
-  padding: 1rem 1.5rem;
-  border-radius: 12px;
-  max-width: 320px;
-}
-
-.annotation-dot {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: #111;
-  color: #fff;
-  font-weight: bold;
-  border: 2px solid white;
-  cursor: pointer;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 
-.annotation-dot:hover {
-  transform: scale(1.1);
+.annotation-dot {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.88);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.annotation-dot:hover,
+.annotation-dot:focus-visible {
+  transform: scale(1.14);
+  background: #059669;
+  outline: none;
+}
+
+.annotation-dot--active {
+  transform: scale(1.16);
+  background: #059669;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.35), 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+.annotation-tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  padding: 3px 9px;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.88);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 160ms ease, transform 160ms ease, visibility 160ms ease;
+}
+
+.annotation-wrapper:hover .annotation-tooltip,
+.annotation-dot:focus-visible + .annotation-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
 }
