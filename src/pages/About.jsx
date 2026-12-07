@@ -15,8 +15,9 @@ const About = () => {
 
       <div className="mt-5 flex flex-col gap-3 text-slate-500">
         <p>
-          Pursuing Software Engineering in CSE at AMC Engineering College, with a
-          strong focus on practical learning and building real-world applications.
+          Computer Science undergraduate (B.E., 2027) who builds full-stack web apps and
+          AI/embedded systems, with two 2nd-place hackathon finishes. Seeking a software
+          development or full-stack engineering internship.
         </p>
       </div>
 
@@ -26,15 +27,23 @@ const About = () => {
 
         <div className="mt-16 flex flex-wrap gap-12">
           {skills.map((skill) => (
-            <div className="block-container w-20 h-20" key={skill.name}>
-              <div className="btn-back rounded-xl" />
-              <div className="btn-front rounded-xl flex justify-center items-center">
-                <img
-                  src={skill.imageUrl}
-                  alt={skill.name}
-                  className="w-1/2 h-1/2 object-contain"
-                />
+            <div
+              className="flex flex-col items-center gap-3 w-24"
+              key={skill.name}
+            >
+              <div className="block-container w-20 h-20">
+                <div className="btn-back rounded-xl" />
+                <div className="btn-front rounded-xl flex justify-center items-center">
+                  <img
+                    src={skill.imageUrl}
+                    alt={skill.name}
+                    className="w-1/2 h-1/2 object-contain"
+                  />
+                </div>
               </div>
+              <p className="text-xs font-medium text-slate-500 text-center leading-snug">
+                {skill.name}
+              </p>
             </div>
           ))}
         </div>

@@ -17,7 +17,24 @@ import {
     summiz,
     java,
     snapgram,
-    car
+    car,
+    express,
+    rfid,
+    cctv,
+    c,
+    cpp,
+    python,
+    flask,
+    arduino,
+    rfidSkill,
+    serial,
+    yolov8,
+    opencv,
+    objectTracking,
+    groq,
+    sqlite,
+    linux,
+    vscode
 } from "../assets/icons";
 
 export const skills = [
@@ -85,13 +102,88 @@ export const skills = [
         imageUrl: github,
         name: "GitHub",
         type: "Version Control",
+    },
+    {
+        imageUrl: express,
+        name: "Express.js",
+        type: "Backend",
+    },
+    {
+        imageUrl: c,
+        name: "C",
+        type: "Programming",
+    },
+    {
+        imageUrl: cpp,
+        name: "C++",
+        type: "Programming",
+    },
+    {
+        imageUrl: python,
+        name: "Python",
+        type: "Programming",
+    },
+    {
+        imageUrl: flask,
+        name: "Flask",
+        type: "Web/Frameworks",
+    },
+    {
+        imageUrl: arduino,
+        name: "Arduino",
+        type: "Embedded Systems/IoT",
+    },
+    {
+        imageUrl: rfidSkill,
+        name: "RFID (MFRC522)",
+        type: "Embedded Systems/IoT",
+    },
+    {
+        imageUrl: serial,
+        name: "Serial Communication",
+        type: "Embedded Systems/IoT",
+    },
+    {
+        imageUrl: yolov8,
+        name: "YOLOv8",
+        type: "AI/ML",
+    },
+    {
+        imageUrl: opencv,
+        name: "OpenCV",
+        type: "AI/ML",
+    },
+    {
+        imageUrl: objectTracking,
+        name: "Object Tracking",
+        type: "AI/ML",
+    },
+    {
+        imageUrl: groq,
+        name: "LLM APIs (Groq)",
+        type: "AI/ML",
+    },
+    {
+        imageUrl: sqlite,
+        name: "SQLite",
+        type: "Databases",
+    },
+    {
+        imageUrl: linux,
+        name: "Linux",
+        type: "Developer Tools",
+    },
+    {
+        imageUrl: vscode,
+        name: "VS Code",
+        type: "Developer Tools",
     }
 ];
 
 export const experiences = [
     {
-        title: "Software Developer Intern",
-        company_name: "Aeroaspire",
+        title: " Software Development Trainee",
+        company_name: "Aeroaspire - Tech startup",
         date: "Sep 2025 - Oct 2025",
         link: 'https://drive.google.com/file/d/14IMSyJePEE36ZaF4iVnK6wjetruFLJCv/view?usp=sharing',
         points: [
@@ -127,18 +219,51 @@ export const socialLinks = [
 
 export const projects = [
     {
+        iconUrl: rfid,
+        theme: 'btn-back-yellow',
+        name: 'RFID Based Vending Machine',
+        tech: 'Arduino Mega 2560, MFRC522 (RFID), Node.js, Express, SQLite, Arduino C++, I2C LCD',
+        description: [
+            'Built an offline RFID-token vending system that validates tokens and dispenses items without any internet dependency, solving UPI failures in low-connectivity areas.',
+            'Developed end-to-end modules for RFID authentication, motor-driven dispensing, keypad item selection, and a Node.js backend with SQLite for real-time balance tracking and recharge.'
+        ],
+        link: 'https://omni-vend.vercel.app/',
+        github: 'https://github.com/Atpdevil/omni-vend',
+    },
+    {
+        iconUrl: cctv,
+        theme: 'btn-back-pink',
+        name: 'Smart CCTV - 2nd Place, BMSCE "404: Limits Not Found" Hackathon (Mar 2026)',
+        tech: 'Python, Flask, OpenCV, YOLOv8, ByteTrack, TorchReID, SQLite, Groq LLM, Vanilla JS',
+        description: [
+            'Built an AI-powered multi-camera surveillance dashboard with real-time YOLOv8 object detection, ByteTrack tracking, and cross-camera re-identification using OSNet-AIN.',
+            'Added browser-drawn restricted zones with intrusion alerts, natural-language forensic search over recorded events, clip playback, and a one-click lockdown mode.'
+        ],
+        link: 'https://smart-cctv-hackathon.vercel.app/',
+        github: 'https://github.com/Atpdevil/smart_cctv',
+    },
+    {
         iconUrl: car,
         theme: 'btn-back-green',
         name: 'EVry Charge',
-        description: 'Built a dual-role EV charging platform enabling users to find chargers, while hosts add stations.',
+        tech: 'Next.js, React, Node.js, Zustand, Google Maps API, CSS',
+        description: [
+            'Built a dual-role EV charging platform enabling users to find chargers, book slots, and manage wallets, while hosts add stations and track earnings.',
+            'Developed end-to-end modules for authentication, booking, maps, and wallet flows using Next.js and Zustand.'
+        ],
         link: 'https://evrycharge.vercel.app/',
+        github: 'https://github.com/Atpdevil/EVryCharge',
     },
     {
         iconUrl: pricewise,
         theme: 'btn-back-red',
         name: 'Gaming Masters',
-        description: 'Created a collection of browser-based games optimized for mobile and desktop.',
-        link: 'https://gaming-masters-1.vercel.app/',
+        tech: 'JavaScript, React.js, HTML, CSS, Node.js',
+        description: [
+            'Created browser-based games optimized for mobile and desktop, with real-time interactions and improved state handling.'
+        ],
+        link: 'https://gaming-masters.vercel.app/',
+        github: 'https://github.com/Atpdevil/gaming-masters',
     },
     {
         iconUrl: summiz,
@@ -146,6 +271,7 @@ export const projects = [
         name: 'Insight Tracker',
         description: 'Built an AI-powered tracker showing URL changes, alerts, and logs with auto-refresh.',
         link: 'https://ai-insight-tracker.vercel.app/',
+        github: 'https://github.com/Atpdevil/Insight-Tracker',
     }
 ];
 

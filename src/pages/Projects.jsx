@@ -28,7 +28,7 @@ const Projects = () => {
               <div className='btn-front rounded-xl flex justify-center items-center'>
                 <img
                   src={project.iconUrl}
-                  alt='threads'
+                  alt={project.name}
                   className='w-1/2 h-1/2 object-contain'
                 />
               </div>
@@ -38,21 +38,54 @@ const Projects = () => {
               <h4 className='text-2xl font-poppins font-semibold'>
                 {project.name}
               </h4>
-              <p className='mt-2 text-slate-500'>{project.description}</p>
-              <div className='mt-5 flex items-center gap-2 font-poppins'>
-                <Link
-                  to={project.link}
-                  target='_blank'
-                  rel='noopener noreferrer'
-                  className='font-semibold text-blue-600'
-                >
-                  Live Link
-                </Link>
-                <img
-                  src={arrow}
-                  alt='arrow'
-                  className='w-4 h-4 object-contain'
-                />
+              {project.tech && (
+                <p className='mt-2 text-sm text-slate-500'>
+                  <span className='font-semibold'>Tech:</span> {project.tech}
+                </p>
+              )}
+              {Array.isArray(project.description) ? (
+                project.description.map((paragraph, index) => (
+                  <p key={index} className='mt-2 text-slate-500'>
+                    {paragraph}
+                  </p>
+                ))
+              ) : (
+                <p className='mt-2 text-slate-500'>{project.description}</p>
+              )}
+              <div className='mt-5 flex flex-wrap items-center gap-6 font-poppins'>
+                <div className='flex items-center gap-2'>
+                  <Link
+                    to={project.link}
+                    target='_blank'
+                    rel='noopener noreferrer'
+                    className='font-semibold text-blue-600'
+                  >
+                    Live Link
+                  </Link>
+                  <img
+                    src={arrow}
+                    alt='arrow'
+                    className='w-4 h-4 object-contain'
+                  />
+                </div>
+
+                {project.github && (
+                  <div className='flex items-center gap-2'>
+                    <Link
+                      to={project.github}
+                      target='_blank'
+                      rel='noopener noreferrer'
+                      className='font-semibold text-blue-600'
+                    >
+                      GitHub
+                    </Link>
+                    <img
+                      src={arrow}
+                      alt='arrow'
+                      className='w-4 h-4 object-contain'
+                    />
+                  </div>
+                )}
               </div>
             </div>
           </div>
