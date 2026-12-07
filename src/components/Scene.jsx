@@ -2,6 +2,7 @@ import { useEffect, useMemo } from "react";
 import { Environment, OrbitControls, useTexture } from "@react-three/drei";
 import * as THREE from "three";
 import BakerModel from "./BakerModel";
+import { DEFAULT_CAMERA } from "../constants/annotations";
 
 const BACKGROUND_VERTEX_SHADER = /* glsl */ `
   varying vec3 vWorldDirection;
@@ -96,6 +97,7 @@ const Scene = ({
 
       <OrbitControls
         ref={controlsRef}
+        target={DEFAULT_CAMERA.target}
         enablePan
         enableZoom
         enableRotate

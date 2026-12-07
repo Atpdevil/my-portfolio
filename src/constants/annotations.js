@@ -1,6 +1,6 @@
 export const DEFAULT_CAMERA = {
-  position: [15, 28, 28],
-  target: [0, 0, 0],
+  position: [6.7, 21.7, 41.0],
+  target: [-0.1, 4.5, 0],
 };
 
 export const annotations = [

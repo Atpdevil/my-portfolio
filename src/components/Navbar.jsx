@@ -10,16 +10,16 @@ const Navbar = () => {
   };
 
   return (
-    <header className="header pl-4 pr-[4.5rem] sm:pl-16 sm:pr-24 gap-2">
+    <header className="header pl-4 pr-[4.25rem] sm:px-4 gap-2 pointer-events-none">
       <NavLink
         to="/"
         onClick={handleHomeClick}
-        className="px-3 sm:px-3.5 h-10 rounded-xl bg-white/85 backdrop-blur-md border border-white/70 items-center justify-center flex text-sm sm:text-base font-bold shadow-md hover:bg-white transition shrink-0"
+        className="pointer-events-auto px-3 sm:px-3.5 h-10 rounded-xl bg-white/85 backdrop-blur-md border border-white/70 items-center justify-center flex text-sm sm:text-base font-bold shadow-md hover:bg-white transition shrink-0"
       >
         <p className="blue-gradient_text">Home</p>
       </NavLink>
 
-      <nav className="flex items-center gap-2.5 sm:gap-5 text-xs sm:text-base font-medium bg-white/85 backdrop-blur-md border border-white/70 px-3 sm:px-4 h-10 rounded-xl shadow-md">
+      <nav className="pointer-events-auto sm:absolute sm:left-1/2 sm:-translate-x-1/2 flex items-center gap-2.5 sm:gap-5 text-xs sm:text-base font-medium bg-white/85 backdrop-blur-md border border-white/70 px-3 sm:px-4 h-10 rounded-xl shadow-md">
         <NavLink
           to="/about"
           className={({ isActive }) =>

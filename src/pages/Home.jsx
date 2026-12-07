@@ -157,68 +157,65 @@ const Home = () => {
 
   return (
     <section className="w-full h-screen relative overflow-hidden">
-      {/* BOTTOM HUD CONTAINER (NON-OVERLAPPING RESPONSIVE STACK) */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-3 sm:bottom-5 z-20 px-3 sm:px-8 flex flex-col gap-2.5 sm:gap-3">
-        {/* TOP HUD ROW: INFO/WELCOME + SCENE CONTROLS */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2.5">
-          {/* SCENE CONTROLS ON MOBILE (ABOVE CARD), RIGHT SIDE ON DESKTOP */}
-          <div className="pointer-events-auto flex items-center justify-end gap-2 sm:order-2">
-            {selected && (
-              <button
-                type="button"
-                onClick={handleResetView}
-                className="h-9 sm:h-10 px-3.5 rounded-full bg-white/85 backdrop-blur-md hover:bg-white text-slate-800 text-xs font-semibold shadow-lg border border-white/70 transition"
-              >
-                Reset View
-              </button>
-            )}
-
+      {/* BOTTOM HUD CONTAINER (FLUSH CORNERS ON DESKTOP, STACKED ON MOBILE/TABLET) */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-3 sm:bottom-4 z-20 px-3 sm:px-4 flex flex-col gap-2.5 lg:block">
+        {/* SCENE CONTROLS (BOTTOM-RIGHT CORNER ON DESKTOP) */}
+        <div className="pointer-events-auto flex items-center justify-end gap-2 lg:absolute lg:bottom-0 lg:right-4">
+          {selected && (
             <button
               type="button"
-              onClick={() => setAutoRotateEnabled((prev) => !prev)}
-              aria-pressed={autoRotateEnabled}
-              title={
-                autoRotateEnabled
-                  ? "Pause island rotation"
-                  : "Resume island rotation"
-              }
-              className="h-9 sm:h-10 px-3.5 rounded-full bg-white/85 backdrop-blur-md hover:bg-white text-slate-800 text-xs font-semibold shadow-lg border border-white/70 transition flex items-center gap-2"
+              onClick={handleResetView}
+              className="h-9 sm:h-10 px-3.5 rounded-full bg-white/85 backdrop-blur-md hover:bg-white text-slate-800 text-xs font-semibold shadow-lg border border-white/70 transition"
             >
-              <span
-                className={`w-2 h-2 rounded-full ${
-                  autoRotateEnabled
-                    ? "bg-emerald-500 animate-pulse"
-                    : "bg-slate-400"
-                }`}
-              />
-              {autoRotateEnabled ? "Rotating" : "Paused"}
+              Reset View
             </button>
-          </div>
+          )}
 
-          {/* INFO CARD OR WELCOME PROMPT */}
-          <div className="pointer-events-auto flex justify-center sm:justify-start sm:order-1">
-            {selected ? (
-              <HomeInfo
-                title={selected.title}
-                description={selected.description}
-                action={selected.action}
-                onClose={handleResetView}
-              />
-            ) : (
-              <div className="bg-white/85 backdrop-blur-md text-slate-800 rounded-2xl px-4 py-2.5 sm:py-3 shadow-lg border border-white/70 w-full sm:w-auto sm:max-w-xs">
-                <p className="text-xs sm:text-sm font-semibold font-poppins">
-                  Gokul&apos;s 3D Island
-                </p>
-                <p className="text-[11px] sm:text-xs text-slate-600 mt-0.5">
-                  Drag to orbit, scroll to zoom, or pick a marker to explore.
-                </p>
-              </div>
-            )}
-          </div>
+          <button
+            type="button"
+            onClick={() => setAutoRotateEnabled((prev) => !prev)}
+            aria-pressed={autoRotateEnabled}
+            title={
+              autoRotateEnabled
+                ? "Pause island rotation"
+                : "Resume island rotation"
+            }
+            className="h-9 sm:h-10 px-3.5 rounded-full bg-white/85 backdrop-blur-md hover:bg-white text-slate-800 text-xs font-semibold shadow-lg border border-white/70 transition flex items-center gap-2"
+          >
+            <span
+              className={`w-2 h-2 rounded-full ${
+                autoRotateEnabled
+                  ? "bg-emerald-500 animate-pulse"
+                  : "bg-slate-400"
+              }`}
+            />
+            {autoRotateEnabled ? "Rotating" : "Paused"}
+          </button>
         </div>
 
-        {/* QUICK LANDMARK JUMP BAR */}
-        <div className="pointer-events-auto self-center flex items-center gap-1 sm:gap-1.5 bg-white/85 backdrop-blur-md px-1.5 sm:px-2.5 py-1.5 rounded-full shadow-lg border border-white/70 max-w-full overflow-x-auto">
+        {/* INFO CARD OR WELCOME PROMPT (BOTTOM-LEFT CORNER ON DESKTOP) */}
+        <div className="pointer-events-auto flex justify-center sm:justify-start lg:absolute lg:bottom-0 lg:left-4">
+          {selected ? (
+            <HomeInfo
+              title={selected.title}
+              description={selected.description}
+              action={selected.action}
+              onClose={handleResetView}
+            />
+          ) : (
+            <div className="bg-white/85 backdrop-blur-md text-slate-800 rounded-2xl px-4 py-2.5 sm:py-3 shadow-lg border border-white/70 w-full sm:w-auto sm:max-w-xs lg:max-w-[275px]">
+              <p className="text-xs sm:text-sm font-semibold font-poppins">
+                Gokul&apos;s 3D Island
+              </p>
+              <p className="text-[11px] sm:text-xs text-slate-600 mt-0.5">
+                Drag to orbit, scroll to zoom, or pick a marker to explore.
+              </p>
+            </div>
+          )}
+        </div>
+
+        {/* QUICK LANDMARK JUMP BAR (BOTTOM-CENTER) */}
+        <div className="pointer-events-auto self-center lg:absolute lg:bottom-0 lg:left-1/2 lg:-translate-x-1/2 flex items-center gap-1 sm:gap-1.5 bg-white/85 backdrop-blur-md px-1.5 sm:px-2.5 py-1.5 rounded-full shadow-lg border border-white/70 max-w-full overflow-x-auto">
           {annotations.map((item) => {
             const isActive = selected?.id === item.id;
             return (

@@ -10,7 +10,7 @@ const HomeInfo = ({ title, description, action, onClose }) => {
         text-slate-800
         rounded-2xl
         p-5
-        w-[calc(100vw-2rem)] sm:w-[330px]
+        w-[calc(100vw-1.5rem)] sm:w-[330px] lg:w-[300px]
         shadow-[0_8px_30px_rgba(0,0,0,0.2)]
         border border-white/70
       "

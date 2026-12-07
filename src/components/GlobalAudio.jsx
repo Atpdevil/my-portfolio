@@ -37,8 +37,8 @@ const GlobalAudio = () => {
         onClick={toggleAudio}
         aria-label={playing ? "Mute background music" : "Play background music"}
         title={playing ? "Mute background music" : "Play background music"}
-        className="fixed top-4 sm:top-6 right-4 sm:right-6 z-[9999]
-                   w-10 h-10 sm:w-11 sm:h-11 rounded-full
+        className="fixed top-4 right-4 z-[9999]
+                   w-10 h-10 rounded-full
                    flex items-center justify-center
                    backdrop-blur-md bg-white/85 border border-slate-200/80
                    shadow-md hover:bg-white transition"
